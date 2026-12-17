@@ -12,6 +12,8 @@ Auf der [gemeinsamen Karte](karte.html) kannst du Erdbeben, Klima-Orte, Städte,
 
 Die Städtedaten werden aus Natural Earths gemeinfreien „Populated Places“ erzeugt. Zum Aktualisieren von `data/staedte.json` genügt `node scripts/build_staedte.mjs`; optional kannst du den Pfad zu einer lokalen `ne_10m_populated_places.geojson` als Argument übergeben.
 
+Die Länderdaten werden aus dem UNDP Human Development Report und der Weltbank-API erstellt. `node scripts/build_laender.mjs` lädt den HDI sowie Lebenserwartung und Kindersterblichkeit (Sterblichkeit unter fünf Jahren) und speichert die neuesten verfügbaren Werte samt Bezugsjahr in `data/laender.json`. Die GitHub Action „Länderdaten aktualisieren“ läuft vierteljährlich oder manuell und erstellt bei Änderungen einen Pull Request. Damit sie PRs erstellen kann, muss unter **Settings > Actions > General** „Allow GitHub Actions to create and approve pull requests“ aktiviert sein.
+
 ## Kartenauswahl
 
 Auf den Karten kannst du oben rechts zwischen OpenStreetMap, OpenTopoMap, Esri World Imagery und CartoDB Positron wechseln. Die Quellenangaben stehen jeweils direkt auf der Karte. Die zuletzt gewählte Hintergrundkarte und auf der gemeinsamen Karte aktive Themenebenen werden im Browser gespeichert, sofern dieser das zulässt.
