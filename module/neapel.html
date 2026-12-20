@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Planungshilfe für die Neapel-Exkursion der Kursstufe 1 (Geographie, Leistungskurs): Karte, Stationen, Tagesplan und Checkliste.">
+  <title>Neapel-Exkursion – Planungshilfe – Geodaten-Dashboard</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width">
+      <a class="back-link" href="../index.html">← Zur Startseite</a>
+      <h1>Neapel-Exkursion – Planungshilfe</h1>
+      <p>Kursstufe 1, Geographie (Leistungskurs): Stationen, Tagesplan und Checkliste für die Exkursion.</p>
+    </div>
+  </header>
+  <main class="page-width">
+    <p id="trip-status" class="status" role="status" aria-live="polite">Karte wird geladen …</p>
+
+    <section aria-labelledby="map-heading">
+      <h2 id="map-heading">Karte der Stationen</h2>
+      <div class="map-layout">
+        <div id="trip-layers" class="layer-panel"></div>
+        <div id="trip-map" class="map" role="region" aria-label="Karte der Exkursionsstationen rund um Neapel"></div>
+      </div>
+      <p class="help-text">Die Marker sind mit der Tastatur erreichbar. Die Liste unten enthält alle Stationen auch ohne Karte.</p>
+    </section>
+
+    <section aria-labelledby="stations-heading">
+      <h2 id="stations-heading">Stationen und Leitfragen</h2>
+      <div id="station-list"></div>
+    </section>
+
+    <section aria-labelledby="todo-heading">
+      <h2 id="todo-heading">Zeittafel und To-do</h2>
+      <p class="help-text">Alle Kosten sind grobe Schätzwerte pro Person und müssen vor der Buchung geprüft werden. Die Ansprechpartner sind Vorschläge.</p>
+      <div class="table-scroll">
+        <table class="todo-table">
+          <caption>Aufgaben mit Frist, Ansprechpartner, Kostenschätzung und Zeitaufwand</caption>
+          <thead>
+            <tr>
+              <th scope="col">Wann</th>
+              <th scope="col">Aufgabe</th>
+              <th scope="col">Ansprechpartner</th>
+              <th scope="col">Kosten (Schätzung)</th>
+              <th scope="col">Zeitaufwand</th>
+            </tr>
+          </thead>
+          <tbody id="todo-body"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">Summe der Schätzungen pro Person</th>
+              <td id="todo-sum" colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Vorschlag für den Ablauf</h2>
+      <p class="help-text">Das ist nur ein Vorschlag. Reihenfolge und Dauer bespricht die Gruppe mit der Lehrkraft.</p>
+      <ol id="day-plan"></ol>
+    </section>
+
+    <section class="module-card" aria-labelledby="check-heading">
+      <h2 id="check-heading">Checkliste für die Vorbereitung</h2>
+      <p class="help-text">Dein Haken bleibt in diesem Browser gespeichert.</p>
+      <div id="checklist"></div>
+      <button type="button" id="print-button" class="button-link">Seite drucken</button>
+    </section>
+
+    <section class="source-note" aria-labelledby="source-heading">
+      <h2 id="source-heading">Quellen und Hinweise</h2>
+      <p>Die Ortsangaben sind gerundete Koordinaten. Die Inhalte sind eine Planungshilfe und ersetzen keine aktuelle Information zu Öffnungszeiten, Eintrittspreisen und Sicherheitslage.</p>
+      <p>Prüft vor der Fahrt die aktuellen Hinweise der Stätten, zum Beispiel beim <a href="https://www.pompeiisites.org/">Parco Archeologico di Pompei</a> und beim <a href="https://www.ov.ingv.it/">Osservatorio Vesuviano (INGV)</a>.</p>
+      <p>Kartendaten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL). Die Quellen weiterer Hintergrundkarten stehen jeweils direkt auf der Karte.</p>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../assets/basemaps.js"></script>
+  <script src="../assets/neapel.js"></script>
+</body>
+</html>

@@ -188,6 +188,35 @@ input[type="range"] {
   accent-color: #0756a5;
 }
 
+.table-scroll {
+  overflow-x: auto;
+}
+
+.todo-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.todo-table caption {
+  position: absolute;
+  left: -999px;
+}
+
+.todo-table th,
+.todo-table td {
+  padding: 0.5rem;
+  border: 1px solid #94a3b8;
+  text-align: left;
+  vertical-align: top;
+}
+
+.todo-table thead th,
+.todo-table tfoot th,
+.todo-table tfoot td {
+  background: #e2e8f0;
+}
+
 .help-text {
   margin: 0.4rem 0 0;
   color: #46546a;
@@ -527,6 +556,14 @@ input[type="range"] {
 }
 
 @media print {
+  .todo-table {
+    font-size: 9pt;
+  }
+
+  .todo-table tr {
+    break-inside: avoid;
+  }
+
   :root {
     background: #fff;
   }
@@ -550,7 +587,8 @@ input[type="range"] {
   .controls,
   .status,
   .climate-error-detail,
-  .layer-panel {
+  .layer-panel,
+  #print-button {
     display: none;
   }
 
